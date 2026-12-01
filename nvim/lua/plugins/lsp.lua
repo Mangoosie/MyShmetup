@@ -43,7 +43,7 @@ return {
 
     require("mason").setup()
     require("mason-lspconfig").setup({
-     ensure_installed = { "lua_ls", "gopls", "ts_ls", "angularls", "phpactor", },
+     ensure_installed = { "lua_ls", "gopls", "ts_ls", "phpactor", },
     })
 
     -- NEW Neovim 0.11 API
@@ -70,19 +70,25 @@ return {
 
 	-- Angular
 	local mason = vim.fn.stdpath("data") .. "/mason/packages/angular-language-server/node_modules"
-		lsp.config("angularls", {
+	lsp.config("angularls", {
 		filetypes = { "typescript", "html", "htmlangular" },
 		root_markers = { "angular.json", "project.json" },
-		cmd = function(dispatchers, config)
-			local root = config.root_dir or vim.fn.getcwd()
-			local cmd = {
-			"ngserver", "--stdio",
-			"--tsProbeLocations", root .. "," .. mason,
-			"--ngProbeLocations", root .. "," .. mason,
-			}
-			return vim.lsp.rpc.start(cmd, dispatchers)
-		end,
+		cmd = { "ngserver", "--stdio" },
 	})
+
+	--	lsp.config("angularls", {
+	--	filetypes = { "typescript", "html", "htmlangular" },
+	--	root_markers = { "angular.json", "project.json" },
+	--	cmd = function(dispatchers, config)
+	--		local root = config.root_dir or vim.fn.getcwd()
+	--		local cmd = {
+	--		"ngserver", "--stdio",
+	--		"--tsProbeLocations", root .. "," .. mason,
+	--		"--ngProbeLocations", root .. "," .. mason,
+	--		}
+	--		return vim.lsp.rpc.start(cmd, dispatchers)
+	--	end,
+	--})
 	-- Enable servers automatically for matching buffers.
     vim.lsp.enable({ "lua_ls", "gopls", "ts_ls", "angularls", "phpactor" })
   end,
