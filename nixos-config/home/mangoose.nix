@@ -6,9 +6,13 @@ in {
     ./neovim.nix
     ./git.nix
     ./ssh.nix
-	./bash.nix
+    ./bash.nix
     ];
   xdg.configFile."nvim".source = config.lib.file.mkOutOfStoreSymlink "${repo}/nvim";
+    ./kitty.nix
+    ./autostart.nix
+  ];
+
   home.packages = [
 	(pkgs.writeShellScriptBin "nixrebuild" ''
 	set -euo pipefail

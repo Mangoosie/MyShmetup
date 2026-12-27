@@ -27,6 +27,7 @@
     cargo
     rustc
     discord
+    vesktop
 	pciutils
 	lshw
 	appimage-run
