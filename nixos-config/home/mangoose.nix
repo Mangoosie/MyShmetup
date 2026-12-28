@@ -7,11 +7,11 @@ in {
     ./git.nix
     ./ssh.nix
     ./bash.nix
-    ];
-  xdg.configFile."nvim".source = config.lib.file.mkOutOfStoreSymlink "${repo}/nvim";
     ./kitty.nix
     ./autostart.nix
   ];
+
+  xdg.configFile."nvim".source = config.lib.file.mkOutOfStoreSymlink "${repo}/nvim";
 
   home.packages = [
 	(pkgs.writeShellScriptBin "nixrebuild" ''

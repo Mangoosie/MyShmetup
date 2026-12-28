@@ -22,5 +22,7 @@
     libGL
     glib
     gtk3
+    ffmpeg.lib
+    libva
   ];
 }

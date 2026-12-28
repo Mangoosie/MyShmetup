@@ -16,7 +16,6 @@
     ../../modules/guiprograms.nix
 	../../modules/podman.nix
 
-    ../../home/kitty.nix
   ];
 
   networking.hostName = "desktop-nixos";

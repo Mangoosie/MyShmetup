@@ -4,6 +4,8 @@ let
 in {
 	home.file.".dircolors".source = config.lib.file.mkOutOfStoreSymlink "${repo}/.dircolors";
 	
+	home.sessionPath = [ "$HOME/.local/bin" ];
+
 	programs.bash = {
 		enable = true;
 		shellAliases = {

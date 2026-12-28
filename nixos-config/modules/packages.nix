@@ -26,7 +26,6 @@
 	inputs.nix-alien.packages.${pkgs.system}.nix-alien
     cargo
     rustc
-    discord
     vesktop
 	pciutils
 	lshw
